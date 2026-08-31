@@ -4,38 +4,85 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
+
+
 function App() {
-  
 
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
 
-   let [counter,setCounter] = useState(15)
+    function handleSubmit(event) {
 
-  const  addvalue =()=>{
-  
-    setCounter(prevCounter=>prevCounter+1)
-      setCounter(prevCounter=>prevCounter+1)
-     setCounter(prevCounter=>prevCounter+1)
-       setCounter(prevCounter=>prevCounter+1)
-         setCounter(prevCounter=>prevCounter+1)
-       }
+        event.preventDefault();
 
-  //  const removeValue =()=>{
-  //       console.log("clicked")
-  //       setCounter(counter-1)
-        
-  //      }
-return (
-    <>
-    <h1>chai aur React</h1>
-    <h2>counter value :{counter}</h2>
-    <button onClick={addvalue}>addvalue{counter}</button>
-    <br/>
-    {/* <button onClick={removeValue}>removeValue:{counter}</button> */}
+        console.log(email);
+        console.log(password);
+    }
 
-    <p>foter:{counter}</p>
+    return (
+        <form onSubmit={handleSubmit}>
 
-          </>
-  )
+            <input
+                type="email"
+                value={email}
+                onChange={(event) =>
+                    setEmail(event.target.value)
+                }
+            />
+
+            <input
+                type="password"
+                value={password}
+                onChange={(event) =>
+                    setPassword(event.target.value)
+                }
+            />
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+    );
 }
+
+
+//    let [counter,setCounter] = useState(15)
+
+//    const addvalue =() =>{
+//      setCounter(counter+2)
+//    }
+//    const removeValue= ()=>{
+//     setCounter(counter-1)
+//    }
+
+//   // const  addvalue =()=>{
+  
+//   //   setCounter(prevCounter=>prevCounter+1)
+//   //     setCounter(prevCounter=>prevCounter+1)
+//   //    setCounter(prevCounter=>prevCounter+1)
+//   //      setCounter(prevCounter=>prevCounter+1)
+//   //        setCounter(prevCounter=>prevCounter+1)
+//   //      }
+
+//   //  const removeValue =()=>{
+//   //       console.log("clicked")
+//   //       setCounter(counter-1)
+        
+//   //      }
+// return (
+//     <>
+//     <h1>chai aur React</h1>
+//     <h2>counter value :{counter}</h2>
+//     <button onClick={removeValue}>addvalue{counter}</button>
+//     <br/>
+//     {/* <button onClick={removeValue}>removeValue:{counter}</button> */}
+
+//     <p>foter:{counter}</p>
+
+//           </>
+//   )
+// }
+
 
 export default App
